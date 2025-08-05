@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Onesmos Nesib Academy</div>
+  <button id="menu-toggle" class="hamburger">☰</button>
+  <nav id="sidebar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="registration.html">Register</a></li>
+      <li><a href="login.html">Student Login</a></li>
+      <li><a href="admin-dashboard.html">Admin</a></li>
+      <li><a href="settings.html">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1 data-translate="settings_title">Settings</h1>
+
+  <section>
+    <h2 data-translate="language">Language</h2>
+    <select id="language-select">
+      <option value="en">English</option>
+      <option value="om">Afaan Oromo</option>
+      <option value="am">Amharic</option>
+    </select>
+  </section>
+
+  <section>
+    <h2 data-translate="theme">Theme</h2>
+    <button id="dark-mode-toggle" data-translate="toggle_theme">Toggle Dark/Light</button>
+  </section>
+
+  <section>
+    <h2 data-translate="profile">Profile</h2>
+    <form>
+      <label data-translate="change_password">Change Password: 
+        <input type="password" placeholder="New Password">
+      </label>
+      <button type="button" data-translate="save">Save</button>
+    </form>
+  </section>
+
+  <section>
+    <h2 data-translate="notifications">Notifications</h2>
+    <label><input type="checkbox"> <span data-translate="exam_alerts">Exam Alerts</span></label>
+    <label><input type="checkbox"> <span data-translate="announcements">Announcements</span></label>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Onesmos Nesib Academy</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

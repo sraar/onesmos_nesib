@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard - Onesmos Nesib Academy</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header>
+  <h1>Admin Dashboard - Update Scores & Passwords</h1>
+  <input id="search-bar" type="text" placeholder="Search student by name" />
+</header>
+<main id="forms-container"></main>
+
+<script src="js/scripts.js"></script>
+<script>
+  const students = [
+    "abakabegna teshome",
+    "amanuel tolessa",
+    "hunde dereje",
+    "zeyneb fikrdin",
+    "bontu mulata",
+    "marsimoi abebe",
+    "amanuel kinfu",
+    "israel mengstu"
+  ];
+
+  const subjects = ["Physics", "Maths", "Agriculture", "Afaan Oromo", "ICT", "Chemistry", "Biology", "English"];
+
+  const container = document.getElementById('forms-container');
+
+  // Randomly generate sample scores out of max marks
+  function generateRandomScores() {
+    let scores = {};
+    subjects.forEach(sub => {
+      scores[sub] = {
+        mid1: Math.floor(Math.random() * 21), // out of 20
+        mid2: Math.floor(Math.random() * 21),
+        final: Math.floor(Math.random() * 61) // out of 60
+      };
+    });
+    return scores;
+  }
+
+  // On first load, prefill with random sample data if none saved
+  students.forEach(student => {
+    if (!localStorage.getItem(`scores_${student}`)) {
+      localStorage.setItem(`scores_${student}`, JSON.stringify(generateRandomScores()));
+    }
+    // For demo, set password "password123" for all if none exists
+    if (!localStorage.getItem(`password_${student}`)) {
+      // Hash and save default password "password123"
+      hashPassword("password123").then(hash => {
+        localStorage.setItem(`password_${student}`, hash);
+      });
+    }
+  });
+
+  function renderForms(filter = '') {
+    container.innerHTML = '';
+    students.forEach(student => {
+      if (!student.toLowerCase().includes(filter.toLowerCase())) return;
+
+      const scoresData = JSON.parse(localStorage.getItem(`scores_${student}`)) || {};
+      const savedPwdHash = localStorage.getItem(`password_${student}`) || '';
+
+      const div = document.createElement('div');
+      div.classList.add('student-form');
+
+      let html = `<h2>${student}</h2>`;
+
+      subjects.forEach(sub => {
+        const mid1 = scoresData[sub]?.mid1 ?? '';
+        const mid2 = scoresData[sub]?.mid2 ?? '';
+        const final = scoresData[sub]?.final ?? '';
+        html += `
+          <label>${sub} - 1st Mid (20): <input type="number" min="0" max="20" class="score" data-student="${student}" data-subject="${sub}" data-type="mid1" value="${mid1}"></label><br>
+          <label>${sub} - 2nd Mid (20): <input type="number" min="0" max="20" class="score" data-student="${student}" data-subject="${sub}" data-type="mid2" value="${mid2}"></label><br>
+          <label>${sub} - Final (60): <input type="number" min="0" max="60" class="score" data-student="${student}" data-subject="${sub}" data-type="final" value="${final}"></label><br><br>
+        `;
+      });
+
+      html += `
+        <label>Password: 
+          <input type="password" class="password-input" data-student="${student}" placeholder="${savedPwdHash ? 'Leave empty to keep current' : 'Set password'}" />
+        </label>
+        <button class="save-scores" data-student="${student}">Save Scores & Password</button>
+      `;
+
+      div.innerHTML = html;
+      container.appendChild(div);
+    });
+    attachSaveListeners();
+  }
+
+  function attachSaveListeners() {
+    document.querySelectorAll('.save-scores').forEach(button => {
+      button.addEventListener('click', async () => {
+        const student = button.getAttribute('data-student');
+        const scores = {};
+        document.querySelectorAll(`.score[data-student="${student}"]`).forEach(input => {
+          const subject = input.getAttribute('data-subject');
+          const type = input.getAttribute('data-type');
+          if (!scores[subject]) scores[subject] = {};
+          scores[subject][type] = parseFloat(input.value) || 0;
+        });
+
+        const pwdInput = document.querySelector(`.password-input[data-student="${student}"]`);
+        const pwdPlain = pwdInput ? pwdInput.value : '';
+
+        if (pwdPlain.trim()) {
+          const hashedPwd = await hashPassword(pwdPlain);
+          localStorage.setItem(`password_${student}`, hashedPwd);
+        }
+        localStorage.setItem(`scores_${student}`, JSON.stringify(scores));
+        alert(`Scores and password saved for ${student}`);
+        pwdInput.value = '';
+      });
+    });
+  }
+
+  renderForms();
+
+  document.getElementById('search-bar').addEventListener('input', (e) => {
+    renderForms(e.target.value);
+  });
+</script>
+</body>
+</html>

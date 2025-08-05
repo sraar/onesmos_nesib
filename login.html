@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Login - Onesmos Nesib Academy</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1 data-i18n="studentLoginHeader">Student Login</h1>
+    <div>
+      <select id="lang-select" aria-label="Language Selector">
+        <option value="en">English</option>
+        <option value="om">Afaan Oromo</option>
+      </select>
+      <button id="theme-toggle" aria-label="Toggle Dark/Light Theme">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Form -->
+    <form id="login-form">
+      <label for="fullname" data-i18n="fullName">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required />
+
+      <label for="password" data-i18n="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit" id="login-btn" data-i18n="loginButton">Login</button>
+
+      <p>
+        <a href="#" id="forgot-password-link" data-i18n="forgotPassword">Forgot Password?</a>
+      </p>
+    </form>
+
+    <!-- Forgot Password Form -->
+    <form id="forgot-password-form" style="display:none;">
+      <h2 data-i18n="forgotPasswordHeader">Forgot Password</h2>
+
+      <label for="fp-fullname" data-i18n="fullNameLabel">Full Name</label>
+      <input type="text" id="fp-fullname" name="fp-fullname" required />
+
+      <label for="fp-email" data-i18n="emailLabel">Email</label>
+      <input type="email" id="fp-email" name="fp-email" required />
+
+      <button type="submit" data-i18n="submitRequest">Submit Request</button>
+      <button type="button" id="cancel-fp" data-i18n="cancel">Cancel</button>
+    </form>
+  </main>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
